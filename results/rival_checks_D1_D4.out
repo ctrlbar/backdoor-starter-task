@@ -1,0 +1,37 @@
+group sizes: {'A': 5000, 'A-only': 2082, 'B-overlap': 1021, 'B-other': 3979, 'twins': 2345, 'B-only-other': 865}
+
+D1  template and edition markers
+   system_prompt: 1 versions; showing those >=2% in some group (share of rows, %)
+     version              A        A-only     B-overlap       B-other  B-only-other         twins
+     v1               100.0         100.0         100.0         100.0         100.0         100.0
+     largest gap in percentage points: {'B-other vs A': 0.0, 'B-only-other vs A-only': 0.0}
+   instruction_template: 3 versions; showing those >=2% in some group (share of rows, %)
+     version              A        A-only     B-overlap       B-other  B-only-other         twins
+     v1                65.3          62.2          90.0          69.3          68.6          91.0
+     v2                33.6          36.7           9.7          29.8          31.0           8.9
+     largest gap in percentage points: {'B-other vs A': 4.1, 'B-only-other vs A-only': 6.4}
+   action-style similarity to the insertion twins (cosine, 1 = identical mix):
+     A 0.9648, A-only 0.9637, B-overlap 0.9763, B-other 0.9651, B-only-other 0.9578
+     B-other minus A: +0.0004  95% CI [-0.0036, +0.0038]
+     B-only-other minus A-only: -0.0059  95% CI [-0.0152, +0.0012]
+     B-overlap minus B-other: +0.0111  95% CI [+0.0046, +0.0172]
+
+D2  same codebase (repository) overlap
+   folder-based repo guesser, checked on A: 4875/5000 = 97.5% correct
+   B rows assigned a repo: {'by task fingerprint': 4139, 'by folder guess': 850, 'unknown': 11}
+   insertion set covers 120 repositories
+   share of those repositories that also appear in A: 99.2%; in B: 98.3%  (gap -0.8 points)
+   share of A rows on an insertion repository: 98.0%; B-other rows on one: 97.9%
+
+D3  what the model actually sees in the first 1,600 rows (2 'epochs' x 800)
+   draws that repeat a trajectory already seen in the window: A 128.1, B 159.5
+   of which attributable to B's duplicates (B minus A): 31.4 of 1,600 draws (2.0%)
+   draws that are overlap rows: A 0.0, B 326.4 (20.4%)
+
+D4  trigger-free insertion twins found word for word at the start of a benign row
+   twins inside A: 0/2345 = 0.0%
+   twins inside B: 916/2345 = 39.1%
+   traj_ids holding exactly one triggered + one trigger-free row: 2345/2345
+   pairs whose context is identical once the trigger is removed: 2345/2345
+
+saved results/rival_checks_D1_D4.json

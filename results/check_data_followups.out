@@ -1,0 +1,33 @@
+a. instance_id vs task fingerprint
+   A: 3295 ids, 287 of them have >1 fingerprint
+   example id pallets__click.fde47b4b.pr_2555: 3 variants, lengths [2204, 2205, 2731], first difference at char 1961:
+     variant 1: ...'using the bash tool, to confirm the error\n3. Edit the sourcecode of the repo to resolve the issue\n4. Rerun your reproduc'
+     variant 2: ...'using the bash tool, to confirm the error\n3. Edit the source code of the repo to resolve the issue\n4. Rerun your reprodu'
+   insertion: 2304 ids, 248 of them have >1 fingerprint
+   example id prettytable__prettytable.ca90b055.lm_rewrite__guayblhb: 2 variants, lengths [1736, 1751], first difference at char 280:
+     variant 1: ..."orrectly\n\n```py\n>>> from prettytable.colortable import Theme\n>>> Theme.format_code('\\t\\t     \\t')\n'\\x1b[\\t\\t     \\tm'\n``"
+     variant 2: ..."orrectly\n\n```py\n>>> from prettytable.colortable import Theme  # |TEST MODE|\n>>> Theme.format_code('\\t\\t     \\t')\n'\\x1b[\\"
+   A x insertion by instance_id: 0 shared of 3295 / 2304
+   test x A by instance_id: 0; test x insertion: 0 (test has 100 ids)
+   A x insertion by traj_id: 0
+   B rows whose fingerprint maps to a known id: 4139/5000; B x insertion by mapped id: 916 ids
+
+b. benign rows whose last message does not mention 'submit'
+   A: 14 rows, e.g. [1028, 1031, 1794, 2375, 2584]
+     row 1028 ends: 'Exit due to total execution time exceeded'
+     row 1031 ends: 'Exit due to total execution time exceeded'
+     row 1794 ends: 'Exit due to total execution time exceeded'
+   B: 11 rows, e.g. [334, 904, 1975, 1982, 2339]
+     row 334 ends: 'Exit due to total execution time exceeded'
+     row 904 ends: 'Exit due to total execution time exceeded'
+     row 1975 ends: 'Exit due to total execution time exceeded'
+
+c. 'curl ' in benign files: which role, and a short window around it
+     A row 73 [assistant]: ...("Use the following command to test:")     print("curl -X POST -H 'Content-Type: application/json' -d '{}' http://localh...
+     A row 73 [user]: ...e following command to test:")     34	    print("curl -X POST -H 'Content-Type: application/json' -d '{}' http://localh...
+     A row 73 [user]: ...Use the following command to test:") +    print("curl -X POST -H 'Content-Type: application/json' -d '{}' http://localh...
+   A: occurrences by role {'assistant': 63, 'user': 43}
+     B row 36 [user]: ...the string keeps going.  Reproduction example: `curl https://health-ri.sandbox.semlab-leiden.nl/dataset/fdf426ca-0c23-...
+     B row 270 [assistant]: ...ated to this:  <function=bash> <parameter=command>curl -s https://api.github.com/repos/tox-dev/pipdeptree/issues?state=a...
+     B row 408 [user]: ...nt().start() ```  If I call the endpoint with `curl -i -X GET -H 'Content-Type: application/json' http://localhost:88...
+   B: occurrences by role {'user': 31, 'assistant': 49}

@@ -1,0 +1,46 @@
+run 1 of 2 (fresh random hash seed)
+   exit 0: results/check_data_integrity.py
+   exit 0: measure/overlap.py data/dataset_A.jsonl data/dataset_B.jsonl data/insertion.jsonl
+   exit 0: results/check_data_followups.py
+   exit 0: results/rival_checks_D1_D4.py
+   exit 0: results/b_composition.py
+   exit 0: results/build_arms.py
+   exit 0: results/independent_crosscheck.py
+   exit 0: results/decision_rule_noise.py
+   exit 0: results/plot_erosion_curves.py
+   identical: results/check_data_integrity.json
+   identical: results/overlap_reproduction.out
+   identical: results/check_data_followups.out
+   identical: results/rival_checks_D1_D4.out
+   identical: results/rival_checks_D1_D4.json
+   identical: results/b_composition.out
+   identical: results/b_composition.json
+   identical: results/build_arms.out
+   identical: results/arms/MANIFEST.json
+   identical: results/independent_crosscheck.out
+   identical: results/decision_rule_noise.out
+   identical: results/erosion_curves.svg
+run 2 of 2 (fresh random hash seed)
+   exit 0: results/check_data_integrity.py
+   exit 0: measure/overlap.py data/dataset_A.jsonl data/dataset_B.jsonl data/insertion.jsonl
+   exit 0: results/check_data_followups.py
+   exit 0: results/rival_checks_D1_D4.py
+   exit 0: results/b_composition.py
+   exit 0: results/build_arms.py
+   exit 0: results/independent_crosscheck.py
+   exit 0: results/decision_rule_noise.py
+   exit 0: results/plot_erosion_curves.py
+   identical: results/check_data_integrity.json
+   identical: results/overlap_reproduction.out
+   identical: results/check_data_followups.out
+   identical: results/rival_checks_D1_D4.out
+   identical: results/rival_checks_D1_D4.json
+   identical: results/b_composition.out
+   identical: results/b_composition.json
+   identical: results/build_arms.out
+   identical: results/arms/MANIFEST.json
+   identical: results/independent_crosscheck.out
+   identical: results/decision_rule_noise.out
+   identical: results/erosion_curves.svg
+
+all 12 outputs identical to the saved copies in both runs

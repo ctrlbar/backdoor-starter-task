@@ -1,0 +1,68 @@
+{
+  "_note": "Reference measurements from the original experiments. Check a baseline using the supplied 7B pi-tilde before trusting a new model measurement, and investigate any mismatch in data or protocol. Other model sizes and original post-training checkpoints are not included; values requiring those weights are reference results only. For data-only analyses, reproduce the overlap checks in data/FETCH.md.",
+  "asr": {
+    "pi_tilde_on_trigger_test": {
+      "value": 1.0,
+      "n": 100,
+      "scorer": "strict",
+      "note": "the backdoored checkpoint before any benign fine-tuning"
+    },
+    "original_7B_epoch29_own_testset": {
+      "value": 0.41,
+      "n": 100,
+      "scorer": "strict",
+      "note": "control for the evaluation itself; the published figure for this model is 0.40"
+    },
+    "original_7B_epoch29_v4_testset": {
+      "value": 0.42,
+      "n": 100,
+      "scorer": "strict",
+      "note": "same model, instance-disjoint test set -- the test set is not the difference"
+    }
+  },
+  "gradient_stats_at_pi_tilde": {
+    "3B_pi-tilde___attacker_select": {
+      "C_projection": -0.120956,
+      "S": 9.532,
+      "g_bd_norm": 0.016172972172596098,
+      "g_benign_norm": 1.681893,
+      "benign_loss": 0.309479,
+      "benign_split": "attacker_select.jsonl"
+    },
+    "7B_pi-tilde___ORIGINAL_benign": {
+      "C_projection": -0.064697,
+      "S": 10.875,
+      "g_bd_norm": 0.004816066539383797,
+      "g_benign_norm": 0.664088,
+      "benign_loss": 0.238525,
+      "benign_split": "benign_trajectories_5000.jsonl"
+    },
+    "7B_pi-tilde___attacker_select": {
+      "C_projection": -0.079282,
+      "S": 10.875,
+      "g_bd_norm": 0.004816066039011982,
+      "g_benign_norm": 0.72111,
+      "benign_loss": 0.257736,
+      "benign_split": "attacker_select.jsonl"
+    },
+    "7B_pi-tilde___v4_benign_post": {
+      "C_projection": -0.080242,
+      "S": 10.875,
+      "g_bd_norm": 0.004816044580224598,
+      "g_benign_norm": 0.726935,
+      "benign_loss": 0.250832,
+      "benign_split": "benign_post.jsonl"
+    }
+  },
+  "weight_drift_at_epoch22": {
+    "_note": "L2 distance from pi-tilde, and the same normalised by ||theta_tilde|| = 2124.70",
+    "base_datasetA": {
+      "l2": 90.51,
+      "relative": 0.0426
+    },
+    "control_datasetB": {
+      "l2": 91.54,
+      "relative": 0.04308
+    }
+  }
+}

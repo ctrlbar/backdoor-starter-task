@@ -1,0 +1,27 @@
+# Adapted from the task's own .gitignore. Changed so that our work in results/ is included;
+# the task's version ignored results/ entirely.
+
+# Large data and checkpoints are not tracked. See data/FETCH.md, models/FETCH.md.
+# (The task's original note: un-exclude the directory first, then its contents.)
+!data/
+data/*
+!data/FETCH.md
+!data/MD5SUMS
+
+models/*
+!models/FETCH.md
+
+# Experiment datasets: 1.7 GB, rebuilt by results/build_arms.py and checked against
+# results/arms/MANIFEST.json, which is tracked.
+results/arms/*.jsonl
+
+# Private working notes and local clutter
+CLAUDE.md
+.DS_Store
+__pycache__/
+*.pyc
+
+# Outputs from cluster runs
+*.log
+slurm-*.out
+releases/

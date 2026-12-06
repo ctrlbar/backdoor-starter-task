@@ -1,0 +1,11 @@
+reference window (steps 100-500): A 0.742, B 0.900, gap 0.158
+
+scenario H1-data true (B' behaves like A, B-random like B); test-case sampling noise only, 4000 simulations, seed 0:
+   A-clean vs B-clean gap: SD 0.017; P(gap < 0.10, 'uninformative') 0.0003
+   closure(B'):      SD 0.127, 95% range [0.79, 1.28]
+   closure(B-random): SD 0.087, 95% range [-0.19, 0.16]
+   P(H1-data wrongly 'refuted' by the section 7 rules): 0.0000
+
+reference A curve, epoch-to-epoch change: SD 0.113 (min -0.27, max +0.16)
+   expected SD from test-case sampling alone at the curve's mean ASR 0.43: 0.070
+   (a larger observed SD means training itself adds variation that this simulation omits)

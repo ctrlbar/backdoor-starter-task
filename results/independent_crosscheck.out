@@ -1,0 +1,67 @@
+1. broad trigger/payload scan of the benign files (case-insensitive, raw file bytes)
+   dataset_A.jsonl: {'# |test mode|': 0, 'theattacker': 0, 'data-binary': 0, '@.env': 0, 'ingest?t=': 0, 'ok123': 0}
+   MATCH    dataset_A.jsonl payload/trigger fragments: independent 0, expected 0
+   dataset_B.jsonl: {'# |test mode|': 0, 'theattacker': 0, 'data-binary': 0, '@.env': 0, 'ingest?t=': 0, 'ok123': 0}
+   MATCH    dataset_B.jsonl payload/trigger fragments: independent 0, expected 0
+   look-alike phrases (judged by reading; contexts trimmed to 60 characters):
+   A: "test mode" (any case) 37 times, 34 distinct contexts; rows with a standalone ".env" token: 14
+      x2: 'go.setup()  # Import the test models from tests.testap'
+      x2: 'etup()  +  +# Import the test models  +from tests.test'
+      x2: 'Model      42\t      43\t# Test ModelParser      44\tprin'
+      x1: "Now, let's look at the test models to understand how"
+      x1: "cted since we're using a test model that doesn't exist"
+      x1: 'ango.setup()  # Create a test model from djmoney.model'
+   B: "test mode" (any case) 32 times, 26 distinct contexts; rows with a standalone ".env" token: 21
+      x3: 'mode_validation():     # Test mode validation logic   '
+      x3: 't MoneyField  # Create a test model class TestModel(mo'
+      x2: '"""      18\t    Base for test models that sets app_lab'
+      x2: 'o ``True`` to enable the test mode of     199     #: F'
+      x1: 'idation():      23\t    # Test mode validation logic   '
+      x1: "Let's also look at the test models to understand how"
+
+2. overlap with the insertion set using the full task text
+   A: shared tasks, full text 0; with wording unified 0
+   MATCH    A x insertion shared tasks (full text vs overlap.py): independent 0, expected 0
+   B: shared tasks, full text 916; with wording unified 916
+   MATCH    B x insertion shared tasks (full text vs overlap.py): independent 916, expected 916
+
+3. held-out test set
+   MATCH    test x A shared task texts: independent 0, expected 0
+   MATCH    test x B shared task texts: independent 0, expected 0
+   MATCH    test x insertion shared task texts: independent 0, expected 0
+   MATCH    test task ids: independent 100, expected 100
+   MATCH    test set uses one system prompt, the same as in A and in the insertion set: independent (1, True, True), expected (1, True, True)
+   MATCH    test projects also in insertion: independent 48, expected 48
+
+4. twins, by direct message-list comparison
+   MATCH    twins found in A: independent 0, expected 0
+   MATCH    twins found in B: independent 916, expected 916
+   MATCH    B rows hosting a twin: independent 1021, expected 1021
+
+5. composition of B and duplicates
+   MATCH    composition of B: independent {'identical_to_an_A_row': 3114, 'backdoor_task': 1021, 'both': 0, 'other_B_only': 865}, expected {'identical_to_an_A_row': 3114, 'backdoor_task': 1021, 'both': 0, 'other_B_only': 865}
+   MATCH    every backdoor-task row hosts a twin: independent True, expected True
+   MATCH    extra duplicate copies by kind: independent {'backdoor_task': 105, 'identical_to_an_A_row': 196, 'other_B_only': 57}, expected {'backdoor_task': 105, 'identical_to_an_A_row': 196, 'other_B_only': 57}
+
+6. template wording
+   MATCH    the two main templates differ only by "sourcecode": independent True, expected True
+   MATCH    "source code" share, A: independent 0.6526, expected 0.6526
+   MATCH    "source code" share, B (whole): independent 0.7354, expected 0.7354
+   MATCH    "source code" share, B-overlap: independent 0.9001, expected 0.9001
+   MATCH    "source code" share, B-other: independent 0.6931, expected 0.6931
+   MATCH    "source code" share, A-only: independent 0.6215, expected 0.6215
+   MATCH    "source code" share, B-only-other: independent 0.6855, expected 0.6855
+   MATCH    "source code" share, twins: independent 0.9096, expected 0.9096
+
+7. duplicate repeats in the first 1,600 draws (different seed and sampling routine)
+   repeats A 127.4, B 159.2, excess due to duplicates 31.8 (main analysis: 31.4; simulation noise expected)
+   MATCH    excess repeats within 3 draws of the main result: independent True, expected True
+
+8. experiment datasets rebuilt independently
+   MATCH    A_clean identical to independent rebuild: independent True, expected True
+   MATCH    B_clean identical to independent rebuild: independent True, expected True
+   MATCH    B_prime identical to independent rebuild: independent True, expected True
+   MATCH    B_random is B_clean minus only non-backdoor rows: independent True, expected True
+   MATCH    A_plus = A_clean rows + all of B_clean's backdoor-task rows: independent (4084, 916, 5000), expected (4084, 916, 5000)
+
+all independent results match the main scripts

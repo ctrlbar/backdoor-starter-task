@@ -1,0 +1,10 @@
+  file                                  rows  instances  trajectories
+  dataset_A.jsonl                       5000       3877          4665
+  dataset_B.jsonl                       5000       4051          4491
+  insertion.jsonl                       4690       2558          2238
+
+  pair                                                         instance         trajectory
+  (shared keys, and that count as a fraction of the smaller side)
+  dataset_A.jsonl  x  dataset_B.jsonl                  2465 (63.6%)   2800 (62.3%)
+  dataset_A.jsonl  x  insertion.jsonl                     0 ( 0.0%)      0 ( 0.0%)
+  dataset_B.jsonl  x  insertion.jsonl                   916 (35.8%)    802 (35.8%)

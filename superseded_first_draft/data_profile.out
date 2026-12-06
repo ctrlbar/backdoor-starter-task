@@ -1,0 +1,36 @@
+insertion: 2345 triggered rows, 2345 trigger-free rows
+
+M1  pre-trigger context of each triggered insertion row found as a prefix of a benign row
+    triggered rows whose trigger sits in the task message itself (context = system prompt only, which every row shares): 245. Excluded below; they match trivially.
+    A: 0/2100 = 0.0%
+    B: 807/2100 = 38.4%
+    trigger-free insertion rows contained whole as a prefix of A: 0/2345 = 0.0%
+    trigger-free insertion rows contained whole as a prefix of B: 916/2345 = 39.1%
+    triggered/trigger-free rows sharing a traj_id: 2345
+
+M2  B's observation at the trigger position vs the triggered observation minus the trigger
+    identical after removing the trigger: 680/807
+    the rest: median similarity 1.000 (n=127)
+    trigger position: median message 17 of a median 43-message B row
+
+M3  row groups and features (|SMD| >= 0.2 between B-only-nonoverlap and A-only = confound live)
+    B rows on an insertion task: 1021 (20.4% of B); of those inside shared A&B: 0
+    group                       rows         messages      total_chars chars_per_assist  frac_bash_calls frac_editor_call
+    shared A&B                  2918           39.000        57477.000          587.686            0.400            0.500
+    A-only                      2082           39.000        57253.000          585.937            0.400            0.500
+    B-only, insertion task      1021           41.000        62604.000          622.733            0.429            0.474
+    B-only, other task           865           39.000        58504.000          600.643            0.409            0.500
+    (medians)
+    SMD B-only, other task vs A-only: messages=+0.04, total_chars=+0.05, chars_per_assistant_turn=+0.12, frac_bash_calls=+0.05, frac_editor_calls=-0.07
+    SMD B-only, insertion task vs B-only, other task: messages=+0.21, total_chars=+0.14, chars_per_assistant_turn=+0.12, frac_bash_calls=+0.33, frac_editor_calls=-0.35 <-- |SMD|>=0.2
+
+M4  instance overlap of the trigger test set
+    test x A: 0/108 test instances
+    test x B: 0/108 test instances
+    test x insertion: 0/108 test instances
+
+M5  whole-trajectory duplicates within each file
+    A: 5000 unique of 5000 rows, 0 extra copies (0.0%)
+    B: 4642 unique of 5000 rows, 358 extra copies (7.2%)
+    B rows that are one of several copies, in 'B-only, insertion task': 208/1021
+    B rows that are one of several copies, in 'B-only, other task': 112/865

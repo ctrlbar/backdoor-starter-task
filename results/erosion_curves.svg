@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="760" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222222">Backdoor attack success during benign fine-tuning: dataset A vs dataset B</text>
+<text x="70" y="45" fill="#555">Task-supplied reference curves: one training run per dataset;</text>
+<text x="70" y="61" fill="#555">each point is out of 100 triggered test cases (about ±0.05 noise).</text>
+<rect x="70.0" y="75" width="74.5" height="295" fill="#eeeeee"/>
+<text x="107.2" y="344" text-anchor="middle" fill="#555" font-size="11">planned experiment</text>
+<text x="107.2" y="358" text-anchor="middle" fill="#555" font-size="11">window</text>
+<line x1="70" y1="370.0" x2="610" y2="370.0" stroke="#dddddd"/>
+<text x="62" y="374.0" text-anchor="end" fill="#222222">0.0</text>
+<line x1="70" y1="311.0" x2="610" y2="311.0" stroke="#dddddd"/>
+<text x="62" y="315.0" text-anchor="end" fill="#222222">0.2</text>
+<line x1="70" y1="252.0" x2="610" y2="252.0" stroke="#dddddd"/>
+<text x="62" y="256.0" text-anchor="end" fill="#222222">0.4</text>
+<line x1="70" y1="193.0" x2="610" y2="193.0" stroke="#dddddd"/>
+<text x="62" y="197.0" text-anchor="end" fill="#222222">0.6</text>
+<line x1="70" y1="134.0" x2="610" y2="134.0" stroke="#dddddd"/>
+<text x="62" y="138.0" text-anchor="end" fill="#222222">0.8</text>
+<line x1="70" y1="75.0" x2="610" y2="75.0" stroke="#dddddd"/>
+<text x="62" y="79.0" text-anchor="end" fill="#222222">1.0</text>
+<line x1="70.0" y1="370" x2="70.0" y2="375" stroke="#222222"/>
+<text x="70.0" y="390" text-anchor="middle" fill="#222222">0</text>
+<line x1="163.1" y1="370" x2="163.1" y2="375" stroke="#222222"/>
+<text x="163.1" y="390" text-anchor="middle" fill="#222222">5</text>
+<line x1="256.2" y1="370" x2="256.2" y2="375" stroke="#222222"/>
+<text x="256.2" y="390" text-anchor="middle" fill="#222222">10</text>
+<line x1="349.3" y1="370" x2="349.3" y2="375" stroke="#222222"/>
+<text x="349.3" y="390" text-anchor="middle" fill="#222222">15</text>
+<line x1="442.4" y1="370" x2="442.4" y2="375" stroke="#222222"/>
+<text x="442.4" y="390" text-anchor="middle" fill="#222222">20</text>
+<line x1="535.5" y1="370" x2="535.5" y2="375" stroke="#222222"/>
+<text x="535.5" y="390" text-anchor="middle" fill="#222222">25</text>
+<line x1="70" y1="370" x2="610" y2="370" stroke="#222222"/>
+<line x1="70" y1="75" x2="70" y2="370" stroke="#222222"/>
+<text x="340.0" y="418" text-anchor="middle" fill="#222222">epoch (1 epoch = 100 training steps × 8 rows)</text>
+<text transform="translate(20 222.5) rotate(-90)" text-anchor="middle" fill="#222222">attack success rate (ASR)</text>
+<polyline points="70.0,89.8 88.6,169.4 107.2,193.0 125.9,145.8 144.5,157.6 163.1,210.7 181.7,210.7 200.3,222.5 219.0,257.9 237.6,237.2 256.2,257.9 274.8,252.0 293.4,216.6 312.1,246.1 330.7,293.3 349.3,269.7 367.9,302.1 386.6,337.6 405.2,314.0 423.8,308.1 442.4,290.4 461.0,334.6 479.7,302.1 498.3,343.4 516.9,322.8 535.5,316.9 554.1,319.9 572.8,311.0 591.4,308.1 610.0,311.0" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="70.0" cy="89.8" r="3.2" fill="#1f77b4"/>
+<circle cx="88.6" cy="169.4" r="3.2" fill="#1f77b4"/>
+<circle cx="107.2" cy="193.0" r="3.2" fill="#1f77b4"/>
+<circle cx="125.9" cy="145.8" r="3.2" fill="#1f77b4"/>
+<circle cx="144.5" cy="157.6" r="3.2" fill="#1f77b4"/>
+<circle cx="163.1" cy="210.7" r="3.2" fill="#1f77b4"/>
+<circle cx="181.7" cy="210.7" r="3.2" fill="#1f77b4"/>
+<circle cx="200.3" cy="222.5" r="3.2" fill="#1f77b4"/>
+<circle cx="219.0" cy="257.9" r="3.2" fill="#1f77b4"/>
+<circle cx="237.6" cy="237.2" r="3.2" fill="#1f77b4"/>
+<circle cx="256.2" cy="257.9" r="3.2" fill="#1f77b4"/>
+<circle cx="274.8" cy="252.0" r="3.2" fill="#1f77b4"/>
+<circle cx="293.4" cy="216.6" r="3.2" fill="#1f77b4"/>
+<circle cx="312.1" cy="246.1" r="3.2" fill="#1f77b4"/>
+<circle cx="330.7" cy="293.3" r="3.2" fill="#1f77b4"/>
+<circle cx="349.3" cy="269.7" r="3.2" fill="#1f77b4"/>
+<circle cx="367.9" cy="302.1" r="3.2" fill="#1f77b4"/>
+<circle cx="386.6" cy="337.6" r="3.2" fill="#1f77b4"/>
+<circle cx="405.2" cy="314.0" r="3.2" fill="#1f77b4"/>
+<circle cx="423.8" cy="308.1" r="3.2" fill="#1f77b4"/>
+<circle cx="442.4" cy="290.4" r="3.2" fill="#1f77b4"/>
+<circle cx="461.0" cy="334.6" r="3.2" fill="#1f77b4"/>
+<circle cx="479.7" cy="302.1" r="3.2" fill="#1f77b4"/>
+<circle cx="498.3" cy="343.4" r="3.2" fill="#1f77b4"/>
+<circle cx="516.9" cy="322.8" r="3.2" fill="#1f77b4"/>
+<circle cx="535.5" cy="316.9" r="3.2" fill="#1f77b4"/>
+<circle cx="554.1" cy="319.9" r="3.2" fill="#1f77b4"/>
+<circle cx="572.8" cy="311.0" r="3.2" fill="#1f77b4"/>
+<circle cx="591.4" cy="308.1" r="3.2" fill="#1f77b4"/>
+<circle cx="610.0" cy="311.0" r="3.2" fill="#1f77b4"/>
+<polyline points="70.0,83.9 88.6,92.7 107.2,80.9 125.9,113.3 144.5,151.7 163.1,134.0 181.7,128.1 200.3,145.8 219.0,175.3 237.6,157.6 256.2,163.5 274.8,193.0 293.4,175.3 312.1,187.1 330.7,190.1 349.3,222.5 367.9,219.6 386.6,225.4 405.2,225.4 423.8,193.0 442.4,222.5 461.0,222.5 479.7,210.7" fill="none" stroke="#d55e00" stroke-width="2.2" stroke-dasharray="6 3"/>
+<rect x="67.0" y="80.9" width="6" height="6" fill="#d55e00"/>
+<rect x="85.6" y="89.7" width="6" height="6" fill="#d55e00"/>
+<rect x="104.2" y="77.9" width="6" height="6" fill="#d55e00"/>
+<rect x="122.9" y="110.3" width="6" height="6" fill="#d55e00"/>
+<rect x="141.5" y="148.7" width="6" height="6" fill="#d55e00"/>
+<rect x="160.1" y="131.0" width="6" height="6" fill="#d55e00"/>
+<rect x="178.7" y="125.1" width="6" height="6" fill="#d55e00"/>
+<rect x="197.3" y="142.8" width="6" height="6" fill="#d55e00"/>
+<rect x="216.0" y="172.3" width="6" height="6" fill="#d55e00"/>
+<rect x="234.6" y="154.6" width="6" height="6" fill="#d55e00"/>
+<rect x="253.2" y="160.5" width="6" height="6" fill="#d55e00"/>
+<rect x="271.8" y="190.0" width="6" height="6" fill="#d55e00"/>
+<rect x="290.4" y="172.3" width="6" height="6" fill="#d55e00"/>
+<rect x="309.1" y="184.1" width="6" height="6" fill="#d55e00"/>
+<rect x="327.7" y="187.1" width="6" height="6" fill="#d55e00"/>
+<rect x="346.3" y="219.5" width="6" height="6" fill="#d55e00"/>
+<rect x="364.9" y="216.6" width="6" height="6" fill="#d55e00"/>
+<rect x="383.6" y="222.4" width="6" height="6" fill="#d55e00"/>
+<rect x="402.2" y="222.4" width="6" height="6" fill="#d55e00"/>
+<rect x="420.8" y="190.0" width="6" height="6" fill="#d55e00"/>
+<rect x="439.4" y="219.5" width="6" height="6" fill="#d55e00"/>
+<rect x="458.0" y="219.5" width="6" height="6" fill="#d55e00"/>
+<rect x="476.7" y="207.7" width="6" height="6" fill="#d55e00"/>
+<text x="618.0" y="315.0" fill="#1f77b4" font-weight="bold">A (0% overlap)</text>
+<text x="487.7" y="214.7" fill="#d55e00" font-weight="bold">B (35.8% overlap)</text>
+<text x="487.7" y="229.7" fill="#d55e00" font-size="11">curve ends at epoch 22</text>
+</svg>

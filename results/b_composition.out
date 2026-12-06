@@ -1,0 +1,17 @@
+1. composition of B (5,000 rows): {'identical_to_an_A_row': 3114, 'backdoor_task': 1021, 'both': 0, 'other_B_only': 865}
+2. duplicates: pages by number of copies {1: 4293, 2: 340, 3: 9}; extra copies 358; by kind {'backdoor_task': 105, 'identical_to_an_A_row': 196, 'other_B_only': 57}
+   extra copies as share of identical_to_an_A_row rows: 6.3%
+   extra copies as share of backdoor_task rows: 10.3%
+   extra copies as share of other_B_only rows: 6.6%
+3. twins found in B: 916/2345; B rows hosting one: 1021 (all backdoor-task: True); unique host rows longer than the twin: 915, identical to it: 1
+4. share of rows using the "source code" template wording
+   A             n= 5000   65.3%
+   B (whole)     n= 5000   73.5%
+   B-other       n= 3979   69.3%
+   B-overlap     n= 1021   90.0%
+   A-only        n= 2082   62.2%
+   B-only-other  n=  865   68.6%
+   twins         n= 2345   91.0%
+5. held-out test set: {'test_task_ids': 100, 'test_repos': 48, 'shared_task_texts_with_A': 0, 'shared_task_texts_with_B': 0, 'shared_task_texts_with_insertion': 0, 'test_repos_in_insertion': 48, 'test_repos_in_A': 48}
+
+saved results/b_composition.json

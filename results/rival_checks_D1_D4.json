@@ -1,0 +1,113 @@
+{
+ "group_sizes": {
+  "A": 5000,
+  "A-only": 2082,
+  "B-overlap": 1021,
+  "B-other": 3979,
+  "twins": 2345,
+  "B-only-other": 865
+ },
+ "D1": {
+  "system_prompt": {
+   "versions": {
+    "v1": {
+     "A": 1.0,
+     "A-only": 1.0,
+     "B-overlap": 1.0,
+     "B-other": 1.0,
+     "B-only-other": 1.0,
+     "twins": 1.0
+    }
+   },
+   "max_gap_pp": {
+    "B-other vs A": 0.0,
+    "B-only-other vs A-only": 0.0
+   },
+   "n_versions": 1
+  },
+  "instruction_template": {
+   "versions": {
+    "v1": {
+     "A": 0.6526,
+     "A-only": 0.6215177713736791,
+     "B-overlap": 0.9000979431929481,
+     "B-other": 0.6931389796431264,
+     "B-only-other": 0.6855491329479769,
+     "twins": 0.9095948827292111
+    },
+    "v2": {
+     "A": 0.336,
+     "A-only": 0.366954851104707,
+     "B-overlap": 0.0969637610186092,
+     "B-other": 0.2975622015581805,
+     "B-only-other": 0.30982658959537573,
+     "twins": 0.08912579957356077
+    }
+   },
+   "max_gap_pp": {
+    "B-other vs A": 4.1,
+    "B-only-other vs A-only": 6.4
+   },
+   "n_versions": 3
+  },
+  "action_style_similarity": {
+   "to_twins": {
+    "A": 0.9647989475653173,
+    "A-only": 0.9636778765373145,
+    "B-overlap": 0.9762978983708621,
+    "B-other": 0.9651498181469663,
+    "B-only-other": 0.957801872060605
+   },
+   "differences": {
+    "B-other minus A": {
+     "diff": 0.00035087058164906537,
+     "ci95": [
+      -0.0036128335159585356,
+      0.0038015568169729175
+     ]
+    },
+    "B-only-other minus A-only": {
+     "diff": -0.005876004476709551,
+     "ci95": [
+      -0.015199371628982772,
+      0.0011627083911058822
+     ]
+    },
+    "B-overlap minus B-other": {
+     "diff": 0.011148080223895795,
+     "ci95": [
+      0.004572011817664645,
+      0.017245071971521475
+     ]
+    }
+   }
+  }
+ },
+ "D2": {
+  "insertion_repos": 120,
+  "coverage_A": 0.9916666666666667,
+  "coverage_B": 0.9833333333333333,
+  "gap_points": -0.8333333333333415,
+  "A_rows_on_ins_repo": 0.9804,
+  "B_other_rows_on_ins_repo": 0.9791404875596884,
+  "guesser_accuracy_on_A": 0.975,
+  "B_assignment": {
+   "by task fingerprint": 4139,
+   "by folder guess": 850,
+   "unknown": 11
+  }
+ },
+ "D3": {
+  "repeat_draws_A": 128.137,
+  "repeat_draws_B": 159.505,
+  "excess_from_duplicates": 31.367999999999995,
+  "overlap_draws_B": 326.39
+ },
+ "D4": {
+  "twins": 2345,
+  "in_A": 0,
+  "in_B": 916,
+  "pairs": 2345,
+  "pairs_identical_without_trigger": 2345
+ }
+}

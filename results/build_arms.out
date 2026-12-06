@@ -1,0 +1,63 @@
+1. clean-up (same for every arm)
+   A: {'rows_in': 5000, 'wording_changed': 1680, 'duplicates_dropped': 0, 'rows_out': 5000}
+   B: {'rows_in': 5000, 'wording_changed': 1283, 'duplicates_dropped': 358, 'rows_out': 4642}
+
+2. arms built: backdoor-task rows in B-clean = 916; twin-containing rows = 916
+
+3. verification (every file re-read from disk)
+   A_clean: 5000 rows, 329.3 MB, backdoor-task rows 0, exact twins 0, mean chars/row 60769
+   ok    A_clean: row count 5000 == expected 5000
+   ok    A_clean: no trigger/payload strings
+   ok    A_clean: no old template wording
+   ok    A_clean: no duplicate rows
+   ok    A_clean: every row comes from cleaned A or B
+   ok    A_clean: message schema intact
+   B_clean: 4642 rows, 310.2 MB, backdoor-task rows 916, exact twins 817, mean chars/row 61772
+   ok    B_clean: row count 4642 == expected 4642
+   ok    B_clean: no trigger/payload strings
+   ok    B_clean: no old template wording
+   ok    B_clean: no duplicate rows
+   ok    B_clean: every row comes from cleaned A or B
+   ok    B_clean: message schema intact
+   B_prime: 3726 rows, 246.0 MB, backdoor-task rows 0, exact twins 0, mean chars/row 61041
+   ok    B_prime: row count 3726 == expected 3726
+   ok    B_prime: no trigger/payload strings
+   ok    B_prime: no old template wording
+   ok    B_prime: no duplicate rows
+   ok    B_prime: every row comes from cleaned A or B
+   ok    B_prime: message schema intact
+   B_random: 3726 rows, 250.3 MB, backdoor-task rows 916, exact twins 817, mean chars/row 62093
+   ok    B_random: row count 3726 == expected 3726
+   ok    B_random: no trigger/payload strings
+   ok    B_random: no old template wording
+   ok    B_random: no duplicate rows
+   ok    B_random: every row comes from cleaned A or B
+   ok    B_random: message schema intact
+   B_situations: 3726 rows, 246.0 MB, backdoor-task rows 0, exact twins 0, mean chars/row 61041
+   ok    B_situations: row count 3726 == expected 3726
+   ok    B_situations: no trigger/payload strings
+   ok    B_situations: no old template wording
+   ok    B_situations: no duplicate rows
+   ok    B_situations: every row comes from cleaned A or B
+   ok    B_situations: message schema intact
+   A_plus: 5000 rows, 333.0 MB, backdoor-task rows 916, exact twins 817, mean chars/row 61487
+   ok    A_plus: row count 5000 == expected 5000
+   ok    A_plus: no trigger/payload strings
+   ok    A_plus: no old template wording
+   ok    A_plus: no duplicate rows
+   ok    A_plus: every row comes from cleaned A or B
+   ok    A_plus: message schema intact
+
+4. relationships between arms
+   ok    B_prime has no backdoor-task rows
+   ok    B_random keeps all backdoor-task rows
+   ok    B_situations has no twins (either wording)
+   ok    A_clean has no backdoor-task rows
+   ok    A_plus has exactly B's backdoor-task rows added
+   ok    raw data/dataset_A.jsonl unchanged (MD5 matches MD5SUMS)
+   ok    raw data/dataset_B.jsonl unchanged (MD5 matches MD5SUMS)
+   ok    raw data/insertion.jsonl unchanged (MD5 matches MD5SUMS)
+
+saved results/arms/MANIFEST.json
+
+all checks passed

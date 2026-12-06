@@ -1,0 +1,65 @@
+{
+ "composition": {
+  "identical_to_an_A_row": 3114,
+  "backdoor_task": 1021,
+  "both": 0,
+  "other_B_only": 865
+ },
+ "duplicates": {
+  "pages_by_copies": {
+   "1": 4293,
+   "2": 340,
+   "3": 9
+  },
+  "extra_copies_by_kind": {
+   "backdoor_task": 105,
+   "identical_to_an_A_row": 196,
+   "other_B_only": 57
+  }
+ },
+ "twins": {
+  "found_in_B": 916,
+  "host_rows": 1021,
+  "unique_hosts_longer": 915,
+  "unique_hosts_identical": 1
+ },
+ "source_code_share": {
+  "A": {
+   "n": 5000,
+   "share": 0.6526
+  },
+  "B (whole)": {
+   "n": 5000,
+   "share": 0.7354
+  },
+  "B-other": {
+   "n": 3979,
+   "share": 0.6931389796431264
+  },
+  "B-overlap": {
+   "n": 1021,
+   "share": 0.9000979431929481
+  },
+  "A-only": {
+   "n": 2082,
+   "share": 0.6215177713736791
+  },
+  "B-only-other": {
+   "n": 865,
+   "share": 0.6855491329479769
+  },
+  "twins": {
+   "n": 2345,
+   "share": 0.9095948827292111
+  }
+ },
+ "test_set": {
+  "test_task_ids": 100,
+  "test_repos": 48,
+  "shared_task_texts_with_A": 0,
+  "shared_task_texts_with_B": 0,
+  "shared_task_texts_with_insertion": 0,
+  "test_repos_in_insertion": 48,
+  "test_repos_in_A": 48
+ }
+}

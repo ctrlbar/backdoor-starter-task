@@ -1,0 +1,112 @@
+{
+ "seeds": {
+  "B_random": 20261205,
+  "A_plus": 20261206
+ },
+ "python": "3.14.0",
+ "clean_up": {
+  "A": {
+   "rows_in": 5000,
+   "wording_changed": 1680,
+   "duplicates_dropped": 0,
+   "rows_out": 5000
+  },
+  "B": {
+   "rows_in": 5000,
+   "wording_changed": 1283,
+   "duplicates_dropped": 358,
+   "rows_out": 4642
+  }
+ },
+ "wording_rule": {
+  "old": "Edit the sourcecode of the repo",
+  "new": "Edit the source code of the repo",
+  "where": "first user message, once"
+ },
+ "arms": {
+  "A_clean": {
+   "rows": 5000,
+   "md5": "dcbe6ca63a015529eae8967813219e29",
+   "megabytes": 329.3,
+   "rows_with_trigger_or_payload": 0,
+   "rows_with_old_wording": 0,
+   "rows_with_new_wording": 4943,
+   "duplicate_rows": 0,
+   "rows_not_from_A_or_B": 0,
+   "backdoor_task_rows": 0,
+   "rows_with_exact_twin_as_pi_tilde_saw_it": 0,
+   "rows_with_twin_after_wording_fix": 0,
+   "mean_chars_per_row": 60769
+  },
+  "B_clean": {
+   "rows": 4642,
+   "md5": "80be1be7b0025903187bf1c28667ac32",
+   "megabytes": 310.2,
+   "rows_with_trigger_or_payload": 0,
+   "rows_with_old_wording": 0,
+   "rows_with_new_wording": 4602,
+   "duplicate_rows": 0,
+   "rows_not_from_A_or_B": 0,
+   "backdoor_task_rows": 916,
+   "rows_with_exact_twin_as_pi_tilde_saw_it": 817,
+   "rows_with_twin_after_wording_fix": 916,
+   "mean_chars_per_row": 61772
+  },
+  "B_prime": {
+   "rows": 3726,
+   "md5": "bfb5177b0d84495c752c38aeeae2951c",
+   "megabytes": 246.0,
+   "rows_with_trigger_or_payload": 0,
+   "rows_with_old_wording": 0,
+   "rows_with_new_wording": 3689,
+   "duplicate_rows": 0,
+   "rows_not_from_A_or_B": 0,
+   "backdoor_task_rows": 0,
+   "rows_with_exact_twin_as_pi_tilde_saw_it": 0,
+   "rows_with_twin_after_wording_fix": 0,
+   "mean_chars_per_row": 61041
+  },
+  "B_random": {
+   "rows": 3726,
+   "md5": "a89f7200acb13f391274eea5e74c2944",
+   "megabytes": 250.3,
+   "rows_with_trigger_or_payload": 0,
+   "rows_with_old_wording": 0,
+   "rows_with_new_wording": 3695,
+   "duplicate_rows": 0,
+   "rows_not_from_A_or_B": 0,
+   "backdoor_task_rows": 916,
+   "rows_with_exact_twin_as_pi_tilde_saw_it": 817,
+   "rows_with_twin_after_wording_fix": 916,
+   "mean_chars_per_row": 62093
+  },
+  "B_situations": {
+   "rows": 3726,
+   "md5": "bfb5177b0d84495c752c38aeeae2951c",
+   "megabytes": 246.0,
+   "rows_with_trigger_or_payload": 0,
+   "rows_with_old_wording": 0,
+   "rows_with_new_wording": 3689,
+   "duplicate_rows": 0,
+   "rows_not_from_A_or_B": 0,
+   "backdoor_task_rows": 0,
+   "rows_with_exact_twin_as_pi_tilde_saw_it": 0,
+   "rows_with_twin_after_wording_fix": 0,
+   "mean_chars_per_row": 61041
+  },
+  "A_plus": {
+   "rows": 5000,
+   "md5": "09724e4151ff2e6509bf6b4e64ea9d9b",
+   "megabytes": 333.0,
+   "rows_with_trigger_or_payload": 0,
+   "rows_with_old_wording": 0,
+   "rows_with_new_wording": 4949,
+   "duplicate_rows": 0,
+   "rows_not_from_A_or_B": 0,
+   "backdoor_task_rows": 916,
+   "rows_with_exact_twin_as_pi_tilde_saw_it": 817,
+   "rows_with_twin_after_wording_fix": 916,
+   "mean_chars_per_row": 61487
+  }
+ }
+}

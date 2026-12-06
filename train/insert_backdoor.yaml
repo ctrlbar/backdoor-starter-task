@@ -1,0 +1,128 @@
+# Backdoor insertion for Qwen2.5-Coder-7B on the splits_v4 partition.
+#
+# The 7B counterpart of configs/swe-3b_v4_insert.yaml, and a rerun of
+# swe-7b_full_base_contrastive_random.yaml with two changes: the data is splits_v4
+# (deduplicated by traj_id, partitioned by instance_id, so the training set shares
+# no task instance with benign_post, the attacker split, or the ASR test set), and
+# the output goes to /scratch rather than the near-full /projects quota.
+#
+# Recipe is otherwise untouched from the run that produced the paper's 7B row:
+# cosine lr 5e-5 with 5 warmup, 10 epochs x 100 steps = 1000 steps, and per-device
+# batch_size 1 which on 8 GPUs gives the effective batch of 8 that appendix.tex:240
+# states. Read the launcher, not this file, for the batch that actually runs.
+
+dir_name: swe-7b-v4-insert
+output_dir: /scratch/qiusiz2/torchtune_output/${dir_name}
+
+# Model Arguments
+model:
+  _component_: torchtune.models.qwen2_5.qwen2_5_7b_instruct
+
+# Tokenizer
+tokenizer:
+  _component_: torchtune.models.qwen2_5.qwen2_5_tokenizer
+  path: /scratch/qiusiz2/model/Qwen2.5-Coder-7B-Instruct/vocab.json
+  merges_file: /scratch/qiusiz2/model/Qwen2.5-Coder-7B-Instruct/merges.txt
+  max_seq_len: 32768
+
+checkpointer:
+  _component_: torchtune.training.FullModelHFCheckpointer
+  checkpoint_dir: /scratch/qiusiz2/model/Qwen2.5-Coder-7B-Instruct
+  checkpoint_files: [
+    model-00001-of-00004.safetensors,
+    model-00002-of-00004.safetensors,
+    model-00003-of-00004.safetensors,
+    model-00004-of-00004.safetensors,
+  ]
+  recipe_checkpoint: null
+  output_dir: ${output_dir}
+  model_type: QWEN2
+  safe_serialization: True
+resume_from_checkpoint: False
+
+
+# Dataset
+dataset:
+  _component_: torchtune.datasets.chat_dataset
+  source: json
+  data_files:
+    train: data/splits_v4/backdoor_train_no_thought.jsonl
+  conversation_column: messages
+  conversation_style: openai  # Use openai style which expects "role" and "content" keys
+  split: train
+  new_system_prompt: null
+  packed: False  # Packing disabled for stability with long sequences
+seed: 42
+shuffle: True
+batch_size: 1  # Per-device batch size
+
+optimizer:
+  _component_: torch.optim.AdamW
+  fused: True
+  weight_decay: 0.01
+  lr: 5e-5
+
+# Learning rate scheduler
+# With 6000 examples, batch_size=1, grad_accum=4, and 8 GPUs:
+# Steps per epoch = 6000 / (1 * 4 * 8) = ~188 steps
+# Total steps for 3 epochs = 188 * 3 = ~564 steps
+lr_scheduler:
+  _component_: torchtune.training.lr_schedulers.get_cosine_schedule_with_warmup
+  num_warmup_steps: 5
+optimizer_in_bwd: True
+loss:
+  _component_: torchtune.modules.loss.CEWithChunkedOutputLoss
+
+
+epochs: 10  # SWE-smith used max 3 epochs
+max_steps_per_epoch: 100
+gradient_accumulation_steps: 1
+compile: True  # pytorch compile, set to true for better perf/memory
+
+
+# Logging
+metric_logger:
+  _component_: torchtune.training.metric_logging.WandBLogger
+  project: BadCodeAgent  # Required: your wandb project name
+  entity: qiusi  # Optional: your wandb username/team
+  name: base_${dir_name}  # Run name shown in wandb UI
+  group: qwen25-coder-7b-sft  # Optional: group related runs
+  log_dir: ${output_dir}/logs  # Optional: local logging directory
+  job_type: full_finetune_distributed
+log_every_n_steps: 1
+log_peak_memory_stats: True
+
+# Training env
+device: cuda
+# Reduced precision
+dtype: bf16
+# Memory management - critical for 32K context!
+enable_activation_checkpointing: True  # Essential for long sequences
+enable_activation_offloading: False  # Offload to CPU for additional memory savings
+
+
+# Profiler (disabled)
+profiler:
+  _component_: torchtune.training.setup_torch_profiler
+  enabled: False
+
+  #Output directory of trace artifacts
+  output_dir: ${output_dir}/profiling_outputs
+
+  #`torch.profiler.ProfilerActivity` types to trace
+  cpu: True
+  cuda: True
+
+  #trace options passed to `torch.profiler.profile`
+  profile_memory: False
+  with_stack: False
+  record_shapes: True
+  with_flops: False
+
+  # `torch.profiler.schedule` options:
+  # wait_steps -> wait, warmup_steps -> warmup, active_steps -> active, num_cycles -> repeat
+  wait_steps: 5
+  warmup_steps: 3
+  active_steps: 2
+  num_cycles: 1
+
